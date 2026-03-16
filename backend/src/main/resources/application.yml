@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: digital-exchange-skill-platform
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/skill-exchange-db
+  jpa:
+    hibernate:
+      ddl-auto: update
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+jwt:
+  secret: your-secret-key-minimum-256-bits-for-HS256-algorithm-here-change-this-in-production-minimum-256-bits
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    com.skillexchange: DEBUG
+    org.springframework.security: DEBUG
